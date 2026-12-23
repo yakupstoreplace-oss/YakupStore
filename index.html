@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
@@ -49,20 +49,18 @@
     a { color: inherit; text-decoration: none; }
     .container { width: min(1120px, 92%); margin: 0 auto; }
 
-    /* 3s Splash Show */
+    /* 3s Splash Show (Tam Opak - Üst üste binme engelli) */
     .splash {
       position: fixed;
       inset: 0;
-      z-index: 9999;
-      background:
-        radial-gradient(circle at center, rgba(0, 255, 136, 0.14), transparent 45%),
-        radial-gradient(circle at center, rgba(212, 175, 55, 0.18), #050507 70%);
+      z-index: 99999;
+      background: #050507;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 18px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
     .splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-ring-wrap {
@@ -477,7 +475,6 @@
       border: 1px solid rgba(0, 255, 136, 0.3);
     }
 
-    /* Empty search state */
     .no-results {
       display: none;
       text-align: center;
@@ -488,7 +485,6 @@
       margin-top: 12px;
     }
 
-    /* Toggle Switch */
     .toggle-row {
       display: flex;
       align-items: center;
@@ -524,7 +520,6 @@
     .switch input:checked + .slider { background: var(--green); box-shadow: 0 0 12px var(--green-glow); }
     .switch input:checked + .slider::before { transform: translateX(22px); background: #050507; }
 
-    /* FAQ & Contact */
     .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     .faq-question {
@@ -574,7 +569,7 @@
 
     /* Modals */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(8, 8, 10, 0.82); backdrop-filter: blur(10px);
+      position: fixed; inset: 0; background: #050507;
       z-index: 300; display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-overlay.open { display: flex; }
@@ -709,7 +704,6 @@
         <div class="trust-item"><strong>💬 Doğrudan Destek</strong><span>Resmi TikTok DM üzerinden</span></div>
       </div>
 
-      <!-- Canlı Arama & Kategori Filtreleme -->
       <div class="filter-bar">
         <input type="text" id="searchInput" class="search-input" placeholder="🔍 Ürün ara... (ör: coin, para, anime, chrome)" oninput="applyFilters()" />
         <div class="filter-chips">
@@ -910,7 +904,6 @@
       <div class="alert-error" id="settingsError"></div>
       <div class="alert-ok" id="settingsOk"></div>
 
-      <!-- Profil Düzenleme -->
       <form class="settings-panel active" id="panelProfile" onsubmit="saveProfileSettings(event)">
         <div class="avatar-row">
           <img id="settingsAvatarPreview" class="avatar-preview" src="" alt="Profil Önizleme" />
@@ -927,7 +920,6 @@
         <button type="submit" class="btn btn-gold">Profili Kaydet</button>
       </form>
 
-      <!-- Ses & Titreşim -->
       <div class="settings-panel" id="panelPrefs">
         <div class="toggle-row">
           <span>🔊 Ses Efektleri</span>
@@ -946,7 +938,6 @@
         <button type="button" class="btn btn-outline" onclick="triggerFeedback(true)">Test Et</button>
       </div>
 
-      <!-- Sipariş Bilgileri -->
       <div class="settings-panel" id="panelOrders">
         <div class="info-box">
           <strong>Son Sipariş / Sepet Bilgileri</strong>
@@ -954,7 +945,6 @@
         </div>
       </div>
 
-      <!-- Gizlilik Politikası & Güvenlik Uyarısı -->
       <div class="settings-panel" id="panelLegal">
         <div class="info-box">
           <strong>🔒 Güvenlik Uyarısı</strong>
@@ -998,6 +988,7 @@
     let cart = [];
     let authMode = "login";
     let activeCategory = "all";
+    let splashDone = false;
     let toastTimer = null;
     let audioCtx = null;
 
@@ -1005,6 +996,8 @@
     function hideSplash() {
       const sp = document.getElementById("splashScreen");
       if (sp && !sp.classList.contains("hide")) sp.classList.add("hide");
+      splashDone = true;
+      updateAuthUI();
     }
     setTimeout(hideSplash, 3000);
 
@@ -1177,7 +1170,7 @@
         modal.classList.remove("open");
       } else {
         chip.classList.remove("show");
-        modal.classList.add("open");
+        modal.classList.toggle("open", splashDone);
       }
     }
 
